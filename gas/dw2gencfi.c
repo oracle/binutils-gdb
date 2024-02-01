@@ -101,6 +101,8 @@
 #define tc_cfi_reloc_for_encoding(e) BFD_RELOC_NONE
 #endif
 
+#define DW_CIE_VERSION 1
+
 /* Private segment collection list.  */
 struct dwcfi_seg_list
 {
