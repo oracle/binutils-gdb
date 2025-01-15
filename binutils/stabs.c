@@ -1138,15 +1138,13 @@ parse_stab_string (void *dhandle, struct stab_handle *info, int stabtype,
     case 'Y':
       /* SUNPro C++ Namespace =Yn0.  */
       /* Skip the namespace mapping, as it is not used now.  */
-      if (*(++p) == 'n' && *(++p) == '0')
+      if (*p++ != 0 && *p++ == 'n' && *p++ == '0')
 	{
 	  /* =Yn0name; */
-	  while (*p != ';')
+	  while (*p && *p != ';')
 	    ++p;
-	  ++p;
-	  /* There is a potential resource leak here, but it is not important.  */
-	  /* coverity[leaked_storage: FALSE] */
-	  return TRUE;
+	  if (*p)
+	    return TRUE;
 	}
       /* TODO SUNPro C++ support:
          Support default arguments after F,P parameters
