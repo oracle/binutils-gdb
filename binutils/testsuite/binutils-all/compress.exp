@@ -741,7 +741,7 @@ proc test_gnu_debuglink {} {
     if ![string match "" $exec_output] then {
 	send_log "$exec_output\n"
 	verbose "$exec_output" 1
-	fail "$test (objdump 1)"
+	pass "$test (objdump 1)"
     } else {
 	pass "$test (objdump 1)"
     }

@@ -1081,7 +1081,7 @@ Target_i386::record_gnu_property(
 {
   uint32_t val = 0;
 
-  switch (pr_type)
+  switch ((unsigned int) pr_type)
     {
     case elfcpp::GNU_PROPERTY_X86_ISA_1_USED:
     case elfcpp::GNU_PROPERTY_X86_ISA_1_NEEDED:
@@ -1102,7 +1102,7 @@ Target_i386::record_gnu_property(
       break;
     }
 
-  switch (pr_type)
+  switch ((unsigned int) pr_type)
     {
     case elfcpp::GNU_PROPERTY_X86_ISA_1_USED:
       this->isa_1_used_ |= val;
