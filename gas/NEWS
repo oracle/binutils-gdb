@@ -1,5 +1,7 @@
 -*- text -*-
 
+* Add support for +flagm feature for -march in Armv8.4 AArch64.
+ 
 * Add support for Intel AMX instructions.
 
 * Add {disp16} pseudo prefix to x86 assembler.
