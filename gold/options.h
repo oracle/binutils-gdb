@@ -1110,6 +1110,9 @@ class General_options
 			 N_("Generate package metadata note"),
 			 N_("[=JSON]"));
 
+  DEFINE_bool_ignore(pack_relative_relocs, options::DASH_Z, '\0',
+		     N_("Ignored"), N_("Ignored"));
+
   DEFINE_bool(pie, options::ONE_DASH, '\0', false,
 	      N_("Create a position independent executable"),
 	      N_("Do not create a position independent executable"));
