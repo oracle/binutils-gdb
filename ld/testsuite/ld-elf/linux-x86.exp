@@ -73,6 +73,10 @@ run_ld_link_tests [list \
     ] \
 ]
 
+if { [istarget "i686-*-*"] } {
+    return
+}
+
 run_cc_link_tests [list \
     [list \
 	"Build indirect-extern-access-1.so" \

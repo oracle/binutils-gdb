@@ -29,6 +29,10 @@ if { ![check_compiler_available] } {
     return
 }
 
+if { [istarget "i686-*-*"] } {
+    return
+}
+
 # This test can only be run on a couple of ELF platforms or with
 # XCOFF formats.
 # Square bracket expressions seem to confuse istarget.

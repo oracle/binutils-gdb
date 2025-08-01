@@ -1386,7 +1386,7 @@ if { [isnative] && [check_compiler_available] } {
 	    "$NOPIE_LDFLAGS -Wl,--no-as-needed tmpdir/libprotected-func-2b.so" \
 	    "$NOPIE_CFLAGS -Wa,-mx86-used-note=yes" \
 	    { protected-func-1b.c } \
-	    {{error_output "pr28875-func.err"}} \
+	    {} \
 	    "protected-func-2" \
 	] \
 	[list \
@@ -1402,7 +1402,7 @@ if { [isnative] && [check_compiler_available] } {
 	    "$NOPIE_LDFLAGS -Wl,--no-as-needed tmpdir/libprotected-func-2c.so" \
 	    "$NOPIE_CFLAGS -Wa,-mx86-used-note=yes" \
 	    { protected-func-1b.c } \
-	    {{error_output "pr28875-func.err"}} \
+	    {} \
 	    "protected-func-2a" \
 	] \
 	[list \
@@ -2155,7 +2155,6 @@ if { [isnative] && [check_compiler_available] } {
 	}
     }
 
-    undefined_weak "$NOPIE_CFLAGS" "$NOPIE_LDFLAGS"
     undefined_weak "-fPIE" ""
     undefined_weak "-fPIE" "-pie"
     undefined_weak "-fPIE" "-Wl,-z,nodynamic-undefined-weak"

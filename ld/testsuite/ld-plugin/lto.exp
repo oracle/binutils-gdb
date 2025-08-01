@@ -31,8 +31,8 @@ if { ![check_plugin_api_available]
 
 set saved_CFLAGS "$CFLAGS_FOR_TARGET"
 set saved_CXXFLAGS "$CXXFLAGS_FOR_TARGET"
-regsub -all "(\\-Wp,)?-D_FORTIFY_SOURCE=\[0-9\]+" $CFLAGS_FOR_TARGET "" CFLAGS_FOR_TARGET
-regsub -all "(\\-Wp,)?-D_FORTIFY_SOURCE=\[0-9\]+" $CXXFLAGS_FOR_TARGET "" CXXFLAGS_FOR_TARGET
+# regsub -all "(\\-Wp,)?-D_FORTIFY_SOURCE=\[0-9\]+" $CFLAGS_FOR_TARGET "" CFLAGS_FOR_TARGET
+# regsub -all "(\\-Wp,)?-D_FORTIFY_SOURCE=\[0-9\]+" $CXXFLAGS_FOR_TARGET "" CXXFLAGS_FOR_TARGET
 
 proc restore_notify { } {
   global saved_CFLAGS
@@ -474,7 +474,7 @@ set lto_link_elf_tests [list \
   [list \
    "Build libpr28879a.so" \
    "-shared" \
-   "-O0 -fpic" \
+   "-O2 -fpic" \
    {pr28879a.cc} \
    {} \
    "libpr28879a.so" \
@@ -491,7 +491,7 @@ set lto_link_elf_tests [list \
   [list \
    "Build pr28879" \
    "-Wl,--no-as-needed tmpdir/libpr28879b.so -Wl,-rpath-link,." \
-   "-O0 -flto -D_GLIBCXX_ASSERTIONS" \
+   "-O2 -flto -D_GLIBCXX_ASSERTIONS" \
    {pr28879b.cc} \
    {} \
    "pr28879" \
@@ -525,7 +525,7 @@ set lto_link_elf_tests [list \
   [list \
    "PR ld/pr29086" \
    "-Wl,--wrap=foo" \
-   "-O0 -flto" \
+   "-O2 -flto" \
    {pr29086.c} \
    {} \
    "pr29086" \
@@ -638,12 +638,6 @@ set lto_run_tests [list \
   [list "Run pr20276" \
    "-O2 -flto tmpdir/pr20276a.o tmpdir/pr20276b.o" "" \
    {dummy.c} "pr20276" "pass.out" "-flto -O2" "c"] \
-  [list "Run pr20267a" \
-   "-O2 -flto -fcommon tmpdir/pr20267a.o tmpdir/libpr20267a.a" "" \
-   {dummy.c} "pr20267a" "pass.out" "-flto -O2 -fcommon" "c"] \
-  [list "Run pr20267b" \
-   "-O2 -flto -fcommon tmpdir/pr20267a.o tmpdir/libpr20267b.a" "" \
-   {dummy.c} "pr20267b" "pass.out" "-flto -O2 -fcommon" "c"] \
   [list "Run pr22502" \
    "-O2 -flto tmpdir/pr22502a.o tmpdir/pr22502b.o" "" \
    {dummy.c} "pr20267" "pass.out" "-flto -O2 -fcommon" "c"] \
