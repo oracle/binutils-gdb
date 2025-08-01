@@ -1151,6 +1151,7 @@ static const arch_entry cpu_arch[] =
   SUBARCH (rmpquery, RMPQUERY, ANY_RMPQUERY, false),
   SUBARCH (fred, FRED, ANY_FRED, false),
   SUBARCH (lkgs, LKGS, ANY_LKGS, false),
+  SUBARCH (avx10.1, AVX10_1, ANY_AVX512F, false),
 };
 
 #undef SUBARCH
