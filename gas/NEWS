@@ -1,5 +1,7 @@
 -*- text -*-
 
+* Add support for Intel AVX10.1.
+
 Changes in 2.41:
 
 * Add support for Intel FRED instructions.
