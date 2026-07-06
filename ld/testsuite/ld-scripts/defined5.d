@@ -1,4 +1,4 @@
-#ld: -Tdefined5.t
+#ld: -Tdefined5.t --no-error-rwx-segments
 #nm: -B
 #source: defined5.s
 #xfail: powerpc*-*-aix* rs6000-*-aix*
