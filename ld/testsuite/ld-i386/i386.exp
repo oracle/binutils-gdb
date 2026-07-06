@@ -1495,5 +1495,6 @@ run_dump_test "ibt-plt-3a"
 run_dump_test "ibt-plt-3b"
 run_dump_test "ibt-plt-3c"
 run_dump_test "ibt-plt-3d"
+run_dump_test "pr31047"
 
 set ASFLAGS "$saved_ASFLAGS"
